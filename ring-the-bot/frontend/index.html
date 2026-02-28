@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Ring The Bot — Live Dashboard</title>
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+</head>
+<body style="background:#0a0a0f;color:#e8e8f0;font-family:monospace;">
+  <div id="root"></div>
+  <script>
+    // TODO: build Dashboard.jsx, CallStatus.jsx, IncidentPanel.jsx, GrafanaEmbed.jsx
+    // Connect to /api/call-status SSE endpoint for live updates
+    const es = new EventSource('/api/call-status');
+    es.onmessage = (e) => console.log('State:', JSON.parse(e.data));
+  </script>
+</body>
+</html>
